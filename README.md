@@ -4,8 +4,8 @@ Two small Spring Boot apps run the same **flight booking assistant** against a l
 
 | Module | Spring AI | Spring Boot | Spring Framework | Jackson |
 |---|---|---|---|---|
-| [`booking-1.1`](booking-1.1) | 1.1.1 | 3.5.16 | 6.2 | 2 (`com.fasterxml.jackson`) |
-| [`booking-2.1`](booking-2.1) | 2.1.0 | 4.2.0 | 7.1 | 3 (`tools.jackson`) |
+| [`booking-1.1`](booking-1.1) | 1.1.8 | 3.5.16 | 6.2 | 2 (`com.fasterxml.jackson`) |
+| [`booking-2.1`](booking-2.1) | 2.1.1 | 4.2.1 | 7.1 | 3 (`tools.jackson`) |
 
 Both apps use the same tools ([`BookingTools`](booking-2.1/src/main/java/demo/BookingTools.java): `searchFlights`, `bookFlight`, `cancelBooking`) and the same prompts. The flights are domestic, from São Paulo (GRU) to Recife, Salvador and Florianópolis, on LATAM, GOL and Azul, with prices in reais (R$). The user prompts are in **Brazilian Portuguese**. The system prompt ([`Prompts`](booking-2.1/src/main/java/demo/common/Prompts.java)) is in **English**, because small models follow English instructions more reliably and the tool descriptions are English too, and it tells the model to always reply in Brazilian Portuguese. The approval prompt in 2.1 is `[s/N]`, where `s` means *sim* (`y` also works). Every time a tool really runs, it prints `🔧 TOOL EXECUTED`. Each app is a `CommandLineRunner` that works through numbered scenarios, and each scenario shows one difference between the versions.
 
